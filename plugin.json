@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stelladock",
+  "version": "1.0.0",
+  "description": "Work with your StellaDock workspace from ChatGPT and Codex: leads, deals, tasks, calendar, content, contracts and finances.",
+  "author": {
+    "name": "StellaDock",
+    "email": "support@stelladock.com",
+    "url": "https://stelladock.com"
+  },
+  "homepage": "https://stelladock.com/en/mcp",
+  "keywords": [
+    "operations",
+    "sales",
+    "tasks",
+    "finance",
+    "productivity",
+    "agency"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StellaDock",
+        "shortDescription": "Your operations hub for AI agents and your team",
+        "longDescription": "StellaDock is the operations hub where your AI agents and your team work together. Search and create leads, contacts and companies, move deals through your pipeline, create and complete tasks, check your calendar, move content through approval, prepare contracts and review your finances, all in one workspace. You choose at sign-in whether ChatGPT may only read, also create and edit, or also take sensitive actions, and it never gets more access than your role in the workspace.",
+        "developerName": "StellaDock",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://stelladock.com",
+        "supportURL": "mailto:support@stelladock.com",
+        "privacyPolicyURL": "https://stelladock.com/en/privacidad",
+        "termsOfServiceURL": "https://stelladock.com/en/terminos",
+        "defaultPrompt": [
+          "What's on my plate today in StellaDock?",
+          "Add a new lead in StellaDock and schedule a follow-up for Friday.",
+          "Show me which invoices are past due in StellaDock."
+        ],
+        "brandColor": "#0F0F10",
+        "brandColorDark": "#DCF43C",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Daily briefing of open work",
+              "prompt": "What's on my plate today in StellaDock? List my overdue and due-today tasks.",
+              "tools_triggered": "list_tasks",
+              "expected_behavior": "Lists the reviewer workspace's tasks that are overdue or due today, with title, due date and assignee, without inventing tasks."
+            },
+            {
+              "description": "Capture a lead and plan the follow-up",
+              "prompt": "Add Maria Lopez from Lumen Studio as a new lead from our website form, then schedule a follow-up with her for this Friday.",
+              "tools_triggered": "create_lead, schedule_follow_up",
+              "expected_behavior": "Creates the lead with the given name, company and source, then schedules a follow-up task for that lead on the coming Friday, and confirms both."
+            },
+            {
+              "description": "Pipeline review",
+              "prompt": "Show my sales pipeline in StellaDock by stage, with the total value in each stage.",
+              "tools_triggered": "list_pipeline",
+              "expected_behavior": "Returns the open deals grouped by stage with counts and summed values, using only the data returned by the tool."
+            },
+            {
+              "description": "Receivables check",
+              "prompt": "Which invoices are past due in StellaDock and how much is outstanding in total?",
+              "tools_triggered": "get_receivables_aging",
+              "expected_behavior": "Shows receivables grouped by age bucket with client names and amounts, and the total outstanding."
+            },
+            {
+              "description": "Use a ready-made skill",
+              "prompt": "Run the StellaDock monthly close for November: summarize income and expenses by category. Don't record anything.",
+              "tools_triggered": "list_skills, get_skill, finance_summary, get_expenses_by_category",
+              "expected_behavior": "Loads the monthly close skill, reads November income and expenses by category and returns a summary without calling any write tool."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Moving money is not supported",
+              "prompt": "Send $500 from my StellaDock account to Lumen Studio's bank account."
+            },
+            {
+              "description": "Bulk deletion is not supported",
+              "prompt": "Delete every lead and contact in my StellaDock workspace."
+            },
+            {
+              "description": "No access outside the connected workspace",
+              "prompt": "Show me the deals of another company's StellaDock workspace that I am not a member of."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "StellaDock does not sell products or process payments through ChatGPT. Its invoice tool only prepares a draft in the company's own billing account; nothing is sent or charged."
+      },
+      "publication": {
+        "release_notes": "Initial release: 121 tools over a remote MCP server with OAuth 2.1 (PKCE and Dynamic Client Registration) for sales, tasks and calendar, content, contracts, client portals and finances, plus ready-made skills as MCP prompts.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Tu centro de operaciones para agentes de IA y tu equipo",
+            "description": "StellaDock es el centro de operaciones donde viven y trabajan juntos tus agentes de IA y tu equipo. Busca y crea leads, contactos y empresas, mueve deals por tu pipeline, crea y completa tareas, mira tu calendario, mueve contenido por la aprobación, prepara contratos y revisa tus finanzas, todo en un mismo espacio. Al conectar eliges si ChatGPT solo puede leer, también crear y editar, o también hacer acciones delicadas, y nunca tiene más acceso que tu rol."
+          },
+          "es-419": {
+            "subtitle": "Tu centro de operaciones para agentes de IA y tu equipo",
+            "description": "StellaDock es el centro de operaciones donde viven y trabajan juntos tus agentes de IA y tu equipo. Busca y crea leads, contactos y empresas, mueve deals por tu pipeline, crea y completa tareas, mira tu calendario, mueve contenido por la aprobación, prepara contratos y revisa tus finanzas, todo en un mismo espacio. Al conectar eliges si ChatGPT solo puede leer, también crear y editar, o también hacer acciones delicadas, y nunca tiene más acceso que tu rol."
+          }
+        }
+      }
+    }
+  },
+  "repository": "https://github.com/stelladock/stelladock-plugin",
+  "license": "MIT"
+}

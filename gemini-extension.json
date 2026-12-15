@@ -1,0 +1,11 @@
+{
+  "name": "stelladock",
+  "version": "1.0.0",
+  "description": "Work with your StellaDock workspace: leads, deals, tasks, calendar, content, contracts and finances.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "stelladock": {
+      "httpUrl": "https://app.stelladock.com/api/mcp/full"
+    }
+  }
+}
