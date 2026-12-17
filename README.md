@@ -13,12 +13,14 @@
 
 <p align="center"><b>Plug your AI into StellaDock.</b></p>
 
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/demo-oscuro.gif">
   <img src=".github/readme/demo-claro.gif" width="900" alt="Animated demo with fictitious data: the user asks their AI what is pending today, StellaDock answers with the items waiting for review, then the AI moves the Cocina Doña Lupe deal to Negotiation and the pipeline board updates">
 </picture>
-<br><sub>Demo with fictitious data · Demo con datos ficticios</sub>
+<br><sub>Demo with fictitious data</sub>
 </p>
 
 
