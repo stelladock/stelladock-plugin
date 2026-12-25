@@ -1,0 +1,18 @@
+{
+  "name": "stelladock",
+  "displayName": "StellaDock",
+  "version": "1.0.0",
+  "description": "The operations hub where your AI agents and your team work together: leads, deals, tasks, calendar, content, contracts and finances in one workspace.",
+  "author": {
+    "name": "StellaDock",
+    "email": "support@stelladock.com"
+  },
+  "publisher": "StellaDock",
+  "homepage": "https://stelladock.com/en/mcp",
+  "repository": "https://github.com/stelladock/stelladock-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "category": "Productivity",
+  "keywords": ["operations", "sales", "tasks", "finance", "productivity", "agency"],
+  "mcpServers": "./mcp.json"
+}
