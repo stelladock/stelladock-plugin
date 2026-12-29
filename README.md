@@ -100,6 +100,7 @@ This repository packages the remote StellaDock MCP server for several clients:
 - **Gemini CLI:** `gemini extensions install https://github.com/stelladock/stelladock-plugin`, then `/mcp auth stelladock`.
 - **Cursor:** install StellaDock from the Marketplace, or add the server URL above under MCP settings.
 - **Grok:** grok.com/connectors → New Connector → Custom → paste the server URL above.
+- **Cline:** `cline mcp add stelladock https://app.stelladock.com/api/mcp/full --transport http --yes`, then `cline mcp` → Authorize OAuth. For the editor, see [llms-install.md](llms-install.md).
 - **Other MCP clients:** add the server URL above as a remote MCP server.
 
 More: [stelladock.com/en/mcp](https://stelladock.com/en/mcp) · Support: support@stelladock.com · [Privacy](https://stelladock.com/en/privacidad) · [Terms](https://stelladock.com/en/terminos)
